@@ -3,85 +3,119 @@
 <head>
 <meta charset="utf-8">
 <title>Trading Simulation</title>
-<meta name="claude:search" content="Aplikasi belajar dan latihan trading saham gaya Moomoo untuk warga emas. Ada pelajaran beranimasi tentang order Limit, Stop, Stop Limit, candlestick, sokongan dan rintangan, moving average dan corak diamond, serta akaun latihan wang maya dengan carta candlestick. Seperti paper trading simulator.">
+<meta name="claude:search" content="Aplikasi simulasi dan belajar trading saham gaya Moomoo dalam Bahasa Melayu. Tema gelap, carta candlestick dengan garis MA5 MA20 MA50 MA120 MA250, bar volum, tab tempoh 1M 3M 1Y 5Y, order Market Limit Stop dan Stop Limit dengan wang maya, serta pelajaran beranimasi untuk warga emas.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trading Simulation">
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--tx:#111;--mut:#666;--bd:#d9dce0;--up:#15803d;--dn:#dc2626;--ac:#ea580c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f11;--card:#1a1c1f;--tx:#f2f2f2;--mut:#a0a5ab;--bd:#2f3338;--up:#4ade80;--dn:#f87171;--ac:#fb923c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e0f11;--card:#1a1c1f;--tx:#f2f2f2;--mut:#a0a5ab;--bd:#2f3338;--up:#4ade80;--dn:#f87171;--ac:#fb923c;color-scheme:dark}
+:root{--bg:#101114;--card:#1a1c21;--c2:#262930;--tx:#f1f2f4;--mut:#8c919a;--bd:#2a2d34;--up:#1fc16b;--dn:#ff4d5e;--ac:#f97316;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f4f6;--card:#fff;--c2:#eceef1;--tx:#111;--mut:#6b7078;--bd:#dcdfe4;--up:#0f9d58;--dn:#e11d48;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f3f4f6;--card:#fff;--c2:#eceef1;--tx:#111;--mut:#6b7078;--bd:#dcdfe4;--up:#0f9d58;--dn:#e11d48;color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:90px}
-.top{padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
-.top small{color:var(--mut);font-size:15px}.eq{font-size:30px;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
 .up{color:var(--up)}.dn{color:var(--dn)}
-.row{display:flex;justify-content:space-between;align-items:center;padding:16px;background:var(--card);border-bottom:1px solid var(--bd);gap:10px}
-.row b{font-size:20px}.row small{color:var(--mut);display:block;font-size:15px}.r{text-align:right}
-.sec{padding:14px 16px 6px;color:var(--mut);font-size:15px;font-weight:700}
-.pad{padding:14px 16px}.big{font-size:36px;font-weight:700}
-svg.ch{width:100%;background:var(--card);border-radius:12px;margin:10px 0;border:1px solid var(--bd)}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.seg button{flex:1 1 22%;border:2px solid var(--bd);background:var(--card);color:var(--tx);padding:12px 4px;border-radius:10px;font-size:16px}
-.seg button.on{border-color:var(--ac);font-weight:700}
-label{display:block;color:var(--mut);font-size:15px;margin:12px 0 4px}
-input{width:100%;padding:14px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:20px}
-.btns{display:flex;gap:12px;margin-top:16px}
-.btns button,.big-btn{flex:1;border:0;border-radius:14px;padding:18px;font-size:20px;font-weight:700;color:#fff;background:var(--ac)}
-.buy{background:#15803d!important}.sell{background:#dc2626!important}
-.x{border:2px solid var(--bd);background:none;color:var(--tx);padding:10px 14px;border-radius:10px;font-size:16px}
+.top{padding:12px 16px;display:flex;justify-content:space-between;align-items:flex-end}
+.top small{color:var(--mut);font-size:14px;display:block}.eq{font-size:26px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--bd);gap:10px}
+.row b{font-size:19px}.row small{color:var(--mut);display:block;font-size:14px}.r{text-align:right}
+.pill{display:inline-block;min-width:84px;text-align:center;padding:5px 8px;border-radius:8px;font-weight:700;color:#fff;font-size:16px}
+.pu{background:var(--up)}.pd{background:var(--dn)}
+.sec{padding:14px 16px 6px;color:var(--mut);font-size:14px;font-weight:700}
+.hd{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.ic{border:0;background:none;color:var(--tx);font-size:32px;line-height:1;padding:0 8px}
+select{font-size:20px;font-weight:700;padding:6px 8px;border-radius:10px;background:var(--bg);color:var(--tx);border:0}
+.pr{display:flex;justify-content:space-between;padding:0 16px}
+.big{font-size:40px;font-weight:700;line-height:1.1}
+.st{font-size:14px;color:var(--mut);text-align:right;line-height:1.7}.st b{color:var(--tx);font-weight:600;margin-left:14px}
+.lg{padding:10px 16px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:2px 10px}
+svg.ch{width:100%;display:block}
 .card{margin:10px 16px;padding:14px;background:var(--card);border:1px solid var(--bd);border-radius:12px}
-.tip{color:var(--mut);font-size:16px}
-.cf{margin:14px 0;padding:14px;border:3px solid var(--ac);border-radius:14px;background:var(--card)}
-.reset{margin:16px;padding:14px;width:calc(100% - 32px);border:2px solid var(--bd);background:none;color:var(--mut);border-radius:10px;font-size:16px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+.tip{color:var(--mut);font-size:15px}
+.tabs{display:flex;gap:4px;padding:6px 12px;align-items:center}
+.tabs button{border:0;background:none;color:var(--mut);padding:8px 12px;border-radius:8px;font-size:16px}
+.tabs button.on{background:var(--c2);color:var(--tx);font-weight:700}
+.tabs .sp{flex:1}
+.seg{display:flex;gap:6px;margin:10px 0}
+.seg button{flex:1;border:2px solid var(--bd);background:var(--card);color:var(--tx);padding:11px 2px;border-radius:10px;font-size:15px}
+.seg button.on{border-color:var(--ac);font-weight:700}
+label{display:block;color:var(--mut);font-size:14px;margin:12px 0 4px}
+input{width:100%;padding:13px;border-radius:10px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font-size:20px}
+.btns{display:flex;gap:12px;margin-top:14px}
+.btns button,.big-btn{flex:1;border:0;border-radius:14px;padding:16px;font-size:19px;font-weight:700;color:#fff;background:var(--ac)}
+.buy{background:var(--up)!important}.sell{background:var(--dn)!important}
+.x{border:2px solid var(--bd);background:none;color:var(--tx);padding:10px 14px;border-radius:10px;font-size:15px}
+.cf{margin:14px 0;padding:14px;border:3px solid var(--ac);border-radius:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:5}
+.bar .big-btn{padding:14px}.bar .alt{background:none;border:2px solid var(--ac);color:var(--ac);flex:.6}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 nav button{flex:1;border:0;background:none;color:var(--mut);font-size:15px;padding:10px 2px}
 nav button.on{color:var(--ac);font-weight:700}
-#toast{position:fixed;left:16px;right:16px;bottom:100px;background:#111;color:#fff;padding:14px;border-radius:10px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;font-size:17px}
+.nq{display:flex;justify-content:space-between;padding:10px 16px;background:var(--card);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin-top:10px;font-size:15px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end}
+.sh{background:var(--card);width:100%;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.reset{margin:16px;padding:14px;width:calc(100% - 32px);border:2px solid var(--bd);background:none;color:var(--mut);border-radius:10px;font-size:15px}
+#toast{position:fixed;left:16px;right:16px;bottom:110px;background:#000;color:#fff;padding:14px;border-radius:10px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;font-size:16px;z-index:30}
 #toast.show{opacity:.95}
-.lg{font-size:14px;color:var(--mut)}
 </style>
 </head>
 <body>
-<div class="top"><small>Jumlah Aset (wang maya)</small><div class="eq" id="eq"></div><div id="pl"></div></div>
 <div id="app"></div><div id="toast"></div>
-<nav><button id="n-lrn" onclick="les=null;go('lrn')">Belajar</button><button id="n-mkt" onclick="go('mkt')">Pasaran</button><button id="n-trd" onclick="go('trd')">Dagang</button><button id="n-pf" onclick="go('pf')">Akaun</button></nav>
+<nav><button id="n-mkt" onclick="go('mkt')">Pasaran</button><button id="n-lrn" onclick="les=null;go('lrn')">Belajar</button><button id="n-pf" onclick="go('pf')">Akaun</button></nav>
 <script>
 var G='var(--up)',R='var(--dn)',O='var(--ac)';
-function A(d,ls,ex){var s='<svg class="ch" viewBox="0 0 300 150">';ls.forEach(function(l){s+='<line x1="0" x2="300" y1="'+l[0]+'" y2="'+l[0]+'" stroke="'+l[2]+'" stroke-dasharray="5 4" stroke-width="1.5"/><text x="4" y="'+(l[0]-4)+'" font-size="10" font-weight="700" fill="'+l[2]+'">'+l[1]+'</text>'});
-return s+(ex||'')+'<path d="'+d+'" fill="none" stroke="var(--mut)" stroke-width="2" opacity=".5"/><circle r="7" fill="var(--ac)"><animateMotion dur="8s" repeatCount="indefinite" path="'+d+'"/></circle></svg>'}
+function A(d,ls,ex){var s='<svg class="ch" style="border-radius:12px;background:var(--bg);margin:10px 0" viewBox="0 0 300 150">';ls.forEach(function(l){s+='<line x1="0" x2="300" y1="'+l[0]+'" y2="'+l[0]+'" stroke="'+l[2]+'" stroke-dasharray="5 4" stroke-width="1.5"/><text x="4" y="'+(l[0]-4)+'" font-size="10" font-weight="700" fill="'+l[2]+'">'+l[1]+'</text>'});
+return s+(ex||'')+'<path d="'+d+'" fill="none" stroke="var(--mut)" stroke-width="2" opacity=".6"/><circle r="7" fill="var(--ac)"><animateMotion dur="8s" repeatCount="indefinite" path="'+d+'"/></circle></svg>'}
 var DN='M10,35 L80,45 L140,75 L200,118 L255,130 L295,138';
 var L=[
 {t:'Order Limit',s:'Beli hanya pada harga yang anda mahu',ty:'lmt',v:A('M10,50 L80,45 L140,85 L200,110 L260,60 L295,35',[[100,'Limit Beli $95',G]]),
-x:'Lihat <b>titik oren</b> bergerak. Anda mahu beli saham, tetapi <b>hanya jika harganya turun ke $95</b>. Order anda menunggu. Bila titik menyentuh garisan hijau, barulah dibeli.<br><br><b>Kelebihan:</b> harga tepat seperti yang anda mahu.<br><b>Risiko:</b> kalau harga tak turun ke $95, anda tak dapat beli.'},
+x:'Lihat <b>titik oren</b> bergerak. Anda mahu beli, tetapi <b>hanya jika harga turun ke $95</b>. Order menunggu. Bila titik menyentuh garisan hijau, barulah dibeli.<br><br><b>Kelebihan:</b> harga tepat. <b>Risiko:</b> kalau harga tak turun ke $95, anda tak dapat beli.'},
 {t:'Order Stop (henti rugi)',s:'Butang kecemasan supaya rugi tidak membesar',ty:'stp',v:A(DN,[[95,'Stop Jual $95',R]]),
-x:'Anda sudah <b>ada saham</b> dibeli $100 dan takut harga jatuh teruk. Letak <b>Stop $95</b>.<br><br>Bila harga jatuh dan menyentuh $95 (garisan merah), sistem <b>terus menjual</b> ikut harga pasaran semasa. Rugi anda terhenti kira-kira $5 sesaham.<br><br><b>Risiko:</b> jika harga jatuh sangat laju, harga jual sebenar mungkin sedikit lebih rendah daripada $95.'},
-{t:'Order Stop Limit',s:'Stop dengan had harga paling rendah',ty:'stl',v:A(DN,[[95,'Stop $95 (pencetus)',O],[110,'Limit $94 (harga terendah anda mahu)',R]]),
-x:'Ini <b>dua langkah</b>:<br>1) Harga menyentuh <b>Stop $95</b> (garisan oren) &rarr; order limit diaktifkan.<br>2) Saham dijual <b>hanya jika harga $94 atau lebih</b> (garisan merah).<br><br>Perhatikan titik oren: ia terus jatuh <b>melepasi $94</b>. Maka saham <b>TIDAK terjual</b> dan anda masih memegangnya.<br><br><b>Kelebihan:</b> tidak jual pada harga yang terlalu teruk.<br><b>Risiko:</b> mungkin gagal keluar semasa harga jatuh laju. Pemula biasanya lebih mudah guna Stop biasa.'},
+x:'Anda sudah <b>ada saham</b> dibeli $100 dan takut harga jatuh. Letak <b>Stop $95</b>.<br><br>Bila harga menyentuh $95 (garisan merah), sistem <b>terus menjual</b> ikut harga pasaran. Rugi terhenti kira-kira $5 sesaham.<br><br><b>Risiko:</b> jika harga jatuh sangat laju, harga jual mungkin sedikit lebih rendah.'},
+{t:'Order Stop Limit',s:'Stop dengan had harga paling rendah',ty:'stl',v:A(DN,[[95,'Stop $95 (pencetus)',O],[110,'Limit $94 (terendah anda mahu)',R]]),
+x:'<b>Dua langkah:</b><br>1) Harga sampai <b>Stop $95</b> (oren), order limit diaktifkan.<br>2) Dijual <b>hanya jika harga $94 atau lebih</b> (merah).<br><br>Titik oren terus jatuh <b>melepasi $94</b>, maka saham <b>TIDAK terjual</b> dan anda masih memegangnya.<br><br><b>Kelebihan:</b> tak jual pada harga terlalu teruk. <b>Risiko:</b> mungkin gagal keluar semasa harga jatuh laju. Pemula lebih mudah guna Stop biasa.'},
 {t:'Membaca Candle',s:'Setiap batang = pergerakan harga satu tempoh',ty:'mkt',
-v:'<svg class="ch" viewBox="0 0 300 150"><line x1="80" x2="80" y1="15" y2="135" stroke="'+G+'" stroke-width="3"/><rect x="60" y="45" width="40" height="60" fill="'+G+'"/><line x1="220" x2="220" y1="15" y2="135" stroke="'+R+'" stroke-width="3"/><rect x="200" y="45" width="40" height="60" fill="'+R+'"/><g font-size="10" fill="var(--tx)"><text x="104" y="25">Tinggi</text><text x="104" y="50">Tutup</text><text x="104" y="105">Buka</text><text x="104" y="135">Rendah</text><text x="14" y="80">NAIK</text><text x="244" y="25">Buka</text><text x="244" y="50">(atas)</text><text x="244" y="105">Tutup</text><text x="244" y="135">Rendah</text><text x="250" y="80">TURUN</text></g></svg>',
+v:'<svg class="ch" style="border-radius:12px;background:var(--bg);margin:10px 0" viewBox="0 0 300 150"><line x1="80" x2="80" y1="15" y2="135" stroke="'+G+'" stroke-width="3"/><rect x="60" y="45" width="40" height="60" fill="'+G+'"/><line x1="220" x2="220" y1="15" y2="135" stroke="'+R+'" stroke-width="3"/><rect x="200" y="45" width="40" height="60" fill="'+R+'"/><g font-size="10" fill="var(--tx)"><text x="104" y="25">Tinggi</text><text x="104" y="50">Tutup</text><text x="104" y="105">Buka</text><text x="104" y="135">Rendah</text><text x="14" y="80">NAIK</text><text x="244" y="25">Tinggi</text><text x="244" y="50">Buka</text><text x="244" y="105">Tutup</text><text x="244" y="135">Rendah</text><text x="250" y="80">TURUN</text></g></svg>',
 x:'<b>Candle hijau</b> = harga <b>naik</b> (tutup lebih tinggi daripada buka).<br><b>Candle merah</b> = harga <b>turun</b>.<br>Garis nipis ialah harga tertinggi dan terendah. Banyak candle hijau berturut-turut bermakna pembeli kuat.'},
 {t:'Sokongan dan Rintangan',s:'Lantai dan siling harga',ty:'mkt',v:A('M10,100 L50,40 L100,100 L150,40 L200,100 L250,40 L295,100',[[40,'RINTANGAN (siling)',R],[100,'SOKONGAN (lantai)',G]]),
-x:'Harga sering <b>melantun</b> di antara dua garisan seperti bola.<br><br><b>Sokongan (hijau)</b> = lantai. Harga susah turun lebih rendah. Orang ramai melihat ini sebagai kawasan <b>untuk pertimbang beli</b>.<br><b>Rintangan (merah)</b> = siling. Harga susah naik lebih tinggi. Kawasan <b>untuk pertimbang jual</b>.<br><br>Jika harga <b>menembusi</b> siling atau lantai, ia sering mula bergerak ke arah baharu.'},
-{t:'Garis Purata (Moving Average)',s:'Garis licin untuk lihat arah sebenar',ty:'mkt',v:A('M10,90 L40,70 L70,95 L100,60 L130,80 L160,45 L190,65 L220,30 L250,50 L295,25',[],'<path d="M10,85 L100,72 L190,55 L295,35" fill="none" stroke="'+O+'" stroke-width="4"/><text x="8" y="112" font-size="10" font-weight="700" fill="'+O+'">Garis purata (MA)</text>'),
-x:'Harga naik turun dengan kasar. <b>Garis oren tebal</b> ialah purata harga beberapa hari terakhir, jadi ia licin dan menunjukkan <b>arah sebenar</b>.<br><br>Harga <b>di atas</b> garis = trend naik.<br>Harga <b>di bawah</b> garis = trend turun.<br>Harga baru melepasi garis ke atas = sesetengah orang anggap isyarat beli. Melepasi ke bawah = isyarat jual.'},
+x:'Harga sering <b>melantun</b> di antara dua garisan seperti bola.<br><br><b>Sokongan (hijau)</b> = lantai. Harga susah turun lebih rendah. Kawasan <b>untuk pertimbang beli</b>.<br><b>Rintangan (merah)</b> = siling. Harga susah naik lebih tinggi. Kawasan <b>untuk pertimbang jual</b>.<br><br>Jika harga <b>menembusi</b> siling atau lantai, ia sering mula bergerak ke arah baharu.'},
+{t:'Garis Purata (MA)',s:'MA5, MA20, MA50... garis licin untuk lihat arah',ty:'mkt',v:A('M10,90 L40,70 L70,95 L100,60 L130,80 L160,45 L190,65 L220,30 L250,50 L295,25',[],'<path d="M10,85 L100,72 L190,55 L295,35" fill="none" stroke="'+O+'" stroke-width="4"/><text x="8" y="112" font-size="10" font-weight="700" fill="'+O+'">Garis purata (MA)</text>'),
+x:'Garis berwarna di atas carta ialah <b>MA</b>: purata harga beberapa tempoh. <b>MA5</b> = 5 tempoh (laju), <b>MA250</b> = 250 tempoh (perlahan, arah jangka panjang).<br><br>Harga <b>di atas</b> garis = trend naik. <b>Di bawah</b> = trend turun.<br>Garis pendek (MA5) melintas <b>ke atas</b> garis panjang (MA20) = sesetengah orang anggap isyarat beli. Melintas <b>ke bawah</b> = isyarat jual.'},
 {t:'Corak Diamond (Berlian)',s:'Bentuk kembang kemudian mengecil',ty:'mkt',v:A('M10,75 L40,62 L60,90 L90,40 L110,105 L130,28 L150,125 L175,45 L195,100 L215,60 L235,85 L255,75 L295,132',[],'<polygon points="10,75 130,15 250,75 130,135" fill="none" stroke="'+O+'" stroke-width="2" stroke-dasharray="5 4"/>'),
-x:'Harga bergerak <b>makin lebar</b>, kemudian <b>makin sempit</b>, membentuk bentuk <b>berlian</b> (garisan oren putus-putus).<br><br>Selepas itu harga <b>tembus keluar</b>:<br>&bull; Keluar ke <b>bawah</b> di puncak harga (diamond top) = mungkin turun, isyarat jual.<br>&bull; Keluar ke <b>atas</b> di dasar harga (diamond bottom) = mungkin naik, isyarat beli.<br><br>Corak ini <b>jarang</b> dan sukar dikenal pasti. Jangan guna ia seorang diri.'}];
+x:'Harga bergerak <b>makin lebar</b>, kemudian <b>makin sempit</b>, membentuk <b>berlian</b> (garisan oren putus-putus).<br><br>Selepas itu harga <b>tembus keluar</b>:<br>&bull; Ke <b>bawah</b> di puncak harga (diamond top) = mungkin turun, isyarat jual.<br>&bull; Ke <b>atas</b> di dasar harga (diamond bottom) = mungkin naik, isyarat beli.<br><br>Corak ini <b>jarang</b> dan sukar dikenal pasti. Jangan guna ia seorang diri.'},
+{t:'Apa Itu Saham?',s:'Asas sebelum mula',ty:'mkt',v:'',x:'Saham ialah <b>sebahagian kecil pemilikan sebuah syarikat</b>. Bila anda beli 1 saham Apple, anda memiliki cebisan kecil syarikat itu.<br><br>Harga naik bila ramai mahu beli (syarikat untung, berita baik). Harga turun bila ramai mahu jual.<br><br><b>Untung</b> bila jual lebih mahal daripada harga beli. <b>Rugi</b> bila jual lebih murah.'},
+{t:'Bid, Ask dan Spread',s:'Dua harga bagi setiap saham',ty:'lmt',v:'',x:'&bull; <b>Bid</b> = harga tertinggi pembeli sanggup bayar (harga anda <b>jual</b>).<br>&bull; <b>Ask</b> = harga terendah penjual mahu (harga anda <b>beli</b>).<br><br><b>Spread</b> = beza antara keduanya. Saham popular spread kecil. Saham kurang popular spread besar, jadi kos tersembunyi lebih tinggi. Order <b>Limit</b> membantu anda tak bayar lebih.'},
+{t:'Volum',s:'Berapa ramai yang berdagang',ty:'mkt',v:'',x:'Volum = <b>jumlah saham yang didagang</b>. Ia bar di bawah carta.<br><br>&bull; Harga naik + volum tinggi = pergerakan <b>kuat</b>, ramai percaya.<br>&bull; Harga naik + volum rendah = pergerakan <b>lemah</b>, mungkin tak tahan lama.<br>&bull; Volum melonjak mendadak biasanya ada berita. Berhati-hati.'},
+{t:'RSI (Terlebih Beli / Jual)',s:'Ukur sama ada harga terlalu laju',ty:'mkt',v:'',x:'RSI ialah nombor <b>0 hingga 100</b>.<br><br>&bull; Di atas <b>70</b> = mungkin terlebih beli, boleh turun sekejap.<br>&bull; Di bawah <b>30</b> = mungkin terlebih jual, boleh melantun.<br><br>Dalam trend kuat, RSI boleh kekal tinggi lama. Guna bersama sokongan dan rintangan, bukan seorang diri. RSI tiada dalam app latihan ini tetapi ada dalam Moomoo.'},
+{t:'Urus Risiko (Peraturan Emas)',s:'Perkara paling penting dalam trading',ty:'stp',v:'',x:'1. Hanya guna wang yang <b>anda sanggup hilang</b>.<br>2. Jangan risiko lebih daripada <b>1 hingga 2%</b> wang pada satu dagangan. Contoh: akaun $10,000, rugi maksimum $100 hingga $200.<br>3. <b>Sentiasa letak Stop</b> sebelum masuk.<br>4. Cari dagangan yang sasaran untungnya sekurang-kurangnya <b>2 kali ganda</b> risikonya.'},
+{t:'Jangan Letak Semua dalam Satu',s:'Kepelbagaian (diversifikasi)',ty:'mkt',v:'',x:'Jangan letak semua wang dalam <b>satu saham</b>. Kalau syarikat itu bermasalah, semua wang terjejas.<br><br>Sebar kepada beberapa syarikat dan sektor (teknologi, kewangan, makanan, kesihatan). Dana <b>ETF</b> memegang banyak saham sekali gus, sesuai untuk pemula.<br><br>Cuba dalam latihan: beli 3 saham berbeza dan lihat untung rugi saling mengimbangi.'},
+{t:'Psikologi: FOMO dan Panik',s:'Musuh terbesar ialah emosi sendiri',ty:'mkt',v:'',x:'<b>FOMO</b> = takut ketinggalan. Anda nampak harga naik laju lalu terus beli di puncak, kemudian harga turun.<br><b>Panik</b> = harga turun sedikit lalu terus jual, kemudian harga naik semula.<br><br>Penawarnya: <b>ada pelan sebelum beli</b> (harga masuk, Stop, sasaran) dan ikut pelan itu. Kalau rasa gelisah, tutup app dan berehat.'},
+{t:'Kesilapan Biasa Pemula',s:'Elakkan ini',ty:'mkt',v:'',x:'&bull; Beli kerana khabar angin atau &quot;tip panas&quot;.<br>&bull; Tak letak Stop.<br>&bull; Terlalu kerap beli jual, menambah kos.<br>&bull; <b>Tambah wang pada saham yang sedang rugi</b> kerana mahu &quot;balik modal&quot;.<br>&bull; Guna wang pinjaman atau wang keperluan harian.<br>&bull; Jual cepat bila untung kecil, tahan lama bila rugi besar.'},
+{t:'Tips dan Trik Berguna',s:'Kebiasaan pedagang berpengalaman',ty:'mkt',v:'',x:'&bull; Guna <b>Limit</b> untuk beli pada harga yang anda mahu, terutama saham kurang aktif.<br>&bull; Lihat <b>beberapa tempoh</b> carta (1M, 3M, 1Y). Trend besar lebih penting daripada gerakan sehari.<br>&bull; Beli di dekat <b>sokongan</b>, bukan ketika harga baru melonjak.<br>&bull; Dagang <b>ikut arah trend</b> (harga di atas MA).<br>&bull; Jam pertama pasaran dibuka biasanya paling berubah-ubah.<br>&bull; Catat sebab setiap beli dan jual, semak semula nanti.<br>&bull; Berlatih beberapa minggu sebelum guna wang sebenar.'},
+{t:'Rancang Sebelum Beli',s:'4 soalan sebelum tekan Beli',ty:'stl',v:'',x:'1. <b>Kenapa</b> saya beli ini?<br>2. Pada harga berapa saya <b>keluar jika salah</b> (Stop)?<br>3. Pada harga berapa saya <b>ambil untung</b> (sasaran)?<br>4. Berapa saham, supaya rugi tak lebih 1 hingga 2% wang saya?<br><br>Contoh: beli 10 saham @ $100, Stop $95 (risiko $50), sasaran $110 (untung $100). Untung 2 kali ganda risiko.'},
+{t:'Glosari Ringkas',s:'Istilah yang selalu didengar',ty:'mkt',v:'',x:'<b>Bull</b> = pasaran naik. <b>Bear</b> = pasaran turun.<br><b>Portfolio</b> = semua pegangan anda.<br><b>Dividen</b> = bayaran syarikat kepada pemegang saham.<br><b>ETF</b> = dana yang memegang banyak saham.<br><b>Ticker</b> = kod saham (AAPL).<br><b>Breakout</b> = harga tembus siling atau lantai.<br><b>Pullback</b> = harga turun sekejap dalam trend naik.<br><b>Stop loss</b> = order henti rugi.<br><b>Take profit</b> = sasaran ambil untung.<br><b>Pra/Pasca-pasaran</b> = dagangan sebelum/selepas waktu biasa.<br><b>Margin</b> = pinjaman broker. Pemula elak dahulu.'}];
 var INIT=[['AAPL','Apple',230],['TSLA','Tesla',350],['NVDA','Nvidia',140],['MSFT','Microsoft',430],['AMZN','Amazon',200],['GOOGL','Alphabet',175]];
-var P={};INIT.forEach(function(s){var p=s[2],c=[];for(var i=0;i<40;i++){var o=p;p*=1+(Math.random()-.495)*.012;c.push({o:o,c:p,h:Math.max(o,p)*(1+Math.random()*.004),l:Math.min(o,p)*(1-Math.random()*.004)})}P[s[0]]={n:s[1],o:s[2],p:p,c:c,k:0}});
+function cd(o,c){return {o:o,c:c,h:Math.max(o,c)*(1+Math.random()*.006),l:Math.min(o,c)*(1-Math.random()*.006),v:20+Math.random()*40}}
+var P={};INIT.forEach(function(s){var p=s[2],c=[],i;for(i=0;i<320;i++){var o=p;p*=1+(Math.random()-.495)*.02;c.push(cd(o,p))}
+ var r=s[2]/p;c.forEach(function(x){x.o*=r;x.c*=r;x.h*=r;x.l*=r});P[s[0]]={n:s[1],p:s[2],c:c,k:0}});
+var NQ={p:23587.96,o:23334.34};
 var S={cash:100000,pos:{},ord:[],pend:[]};
 try{var raw=localStorage.getItem('latihan_trading');if(raw)S=JSON.parse(raw);if(!S.pend)S.pend=[]}catch(e){}
 function save(){try{localStorage.setItem('latihan_trading',JSON.stringify(S))}catch(e){}}
-var sel='AAPL',view='lrn',les=null,type='mkt',qty=10,lim='',stp='',help=true,cf=null;
+var fs=0,si=2,tc=0,SPS=[['Jeda',0],['Perlahan',3],['Biasa',1]],FSZ=[1,1.15,1.3];var sel='TSLA',view='mkt',les=null,type='mkt',qty=10,lim='',stp='',help=false,cf=null,sheet=false,per=1,sty=0;
+var PER=[['1M',22],['3M',66],['1Y',252],['5Y',320]],MAS=[5,20,50,120,250],MC=['#f59e0b','#ec4899','#22c55e','#06b6d4','#a855f7'];
 function f(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function cls(n){return n>=0?'up':'dn'}function sg(n){return (n>=0?'+':'')+f(n)}
 function equity(){var e=S.cash;for(var k in S.pos)e+=S.pos[k].q*P[k].p;return e}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='show';setTimeout(function(){t.className=''},2800)}
-function go(v){view=v;cf=null;render()}
-function pick(s){sel=s;lim='';stp='';go('trd')}
+function go(v){view=v;cf=null;sheet=false;render()}
+function ctl(){return '<span style="display:inline-flex;gap:6px"><button class="x" onclick="si=(si+1)%3;render()">Harga: '+SPS[si][0]+'</button><button class="x" onclick="fs=(fs+1)%3;document.body.style.zoom=FSZ[fs]">A+</button></span>'}
+function misH(){var F=S.f||{},M=[['Beli satu saham (Market)',S.ord.some(function(o){return o.side==='B'})],['Jual satu saham',S.ord.some(function(o){return o.side==='S'})],['Hantar order Limit',F.lmt],['Letak order Stop untuk lindungi saham',F.stp],['Cuba order Stop Limit',F.stl],['Tekan Bantuan pada carta dan baca nota',F.help]],d=M.filter(function(m){return m[1]}).length;return '<div class="card"><b>Misi latihan ('+d+'/'+M.length+')</b>'+M.map(function(m){return '<div style="margin-top:6px">'+(m[1]?'&#9989;':'&#11036;')+' '+m[0]+'</div>'}).join('')+'</div>'}
+function setT(t){type=t;cf=null;render()}
+function pick(s){sel=s;lim='';stp='';go('det')}
 function openL(i){les=i;render()}
-function tryL(i){type=L[i].ty;les=null;go('trd')}
+function tryL(i){type=L[i].ty;les=null;view='det';cf=null;sheet=true;render()}
+function chg(k){var c=P[k].c,pv=c[c.length-2].c;return {d:P[k].p-pv,p:(P[k].p/pv-1)*100}}
 function fill(s,side,q,pr){var pos=S.pos[s]||{q:0,a:0};
  if(side==='B'){var c=q*pr;if(c>S.cash+.001)return 'Baki tidak cukup';pos.a=(pos.a*pos.q+c)/(pos.q+q);pos.q+=q;S.cash-=c;S.pos[s]=pos}
  else{if(q>pos.q)return 'Anda tidak cukup saham untuk dijual';S.cash+=q*pr;pos.q-=q;if(pos.q===0)delete S.pos[s];else S.pos[s]=pos}
@@ -91,66 +125,86 @@ var EX={mkt:'<b>Market:</b> beli atau jual <b>sekarang</b> pada harga semasa. Pa
 function ask(side){var q=parseInt(qty,10);if(!q||q<1){toast('Masukkan kuantiti');return}
  var p=P[sel].p,st=parseFloat(stp),l=parseFloat(lim);
  if((type==='lmt'||type==='stl')&&!l){toast('Masukkan harga Limit');return}
- if((type==='stp'||type==='stl')){if(!st){toast('Masukkan harga Stop');return}
+ if(type==='stp'||type==='stl'){if(!st){toast('Masukkan harga Stop');return}
   if(side==='S'&&st>=p){toast('Untuk Jual, harga Stop mesti LEBIH RENDAH daripada harga semasa');return}
   if(side==='B'&&st<=p){toast('Untuk Beli, harga Stop mesti LEBIH TINGGI daripada harga semasa');return}}
  cf=side;render()}
-function doOrder(){var side=cf;cf=null;var q=parseInt(qty,10),p=P[sel].p,l=parseFloat(lim),st=parseFloat(stp),e;
+function doOrder(){var side=cf;cf=null;S.f=S.f||{};S.f[type]=1;var q=parseInt(qty,10),p=P[sel].p,l=parseFloat(lim),st=parseFloat(stp),e;
  if(type==='mkt'||(type==='lmt'&&((side==='B'&&l>=p)||(side==='S'&&l<=p)))){e=fill(sel,side,q,p);toast(e||((side==='B'?'Berjaya beli ':'Berjaya jual ')+q+' '+sel+' @ '+f(p)))}
  else{S.pend.push({id:Date.now(),s:sel,side:side,q:q,t:type,st:st,l:l});save();toast('Order dihantar dan sedang menunggu')}
- render()}
+ sheet=false;render()}
 function cancel(id){S.pend=S.pend.filter(function(o){return o.id!==id});save();render()}
 var rc=0;function resetAll(){if(!rc){rc=1;toast('Tekan sekali lagi untuk reset');setTimeout(function(){rc=0},3000);return}rc=0;S={cash:100000,pos:{},ord:[],pend:[]};save();render()}
+function ma(c,n){var r=[],i,j,a;for(i=0;i<c.length;i++){if(i<n-1){r.push(null);continue}a=0;for(j=i-n+1;j<=i;j++)a+=c[j].c;r.push(a/n)}return r}
 function guide(k){var c=P[k].c,a=c.slice(-30),sup=1e9,res=0;a.forEach(function(x){sup=Math.min(sup,x.l);res=Math.max(res,x.h)});
- var ma=c.slice(-10).reduce(function(t,x){return t+x.c},0)/10,p=P[k].p,z=(p-sup)/((res-sup)||1);
- var m=z<.2?'Harga dekat <b class="up">SOKONGAN</b> (lantai). Kawasan yang biasa dipertimbang untuk <b>BELI</b>.':z>.8?'Harga dekat <b class="dn">RINTANGAN</b> (siling). Kawasan yang biasa dipertimbang untuk <b>JUAL</b>.':'Harga di tengah-tengah. Biasanya lebih baik <b>tunggu</b> dahulu.';
- return {sup:sup,res:res,ma:ma,txt:m+'<br>'+(p>ma?'Di atas garis purata: <b class="up">trend naik</b>.':'Di bawah garis purata: <b class="dn">trend turun</b>.')+'<br><span class="lg">Untuk belajar sahaja, bukan nasihat pelaburan.</span>'}}
-function chart(k){var c=P[k].c,W=300,H=170,mn=1e9,mx=0,w=W/42,s='';c.forEach(function(x){mn=Math.min(mn,x.l);mx=Math.max(mx,x.h)});var r=(mx-mn)||1;mn-=r*.05;r*=1.1;
- var y=function(v){return +(H-8-(v-mn)/r*(H-16)).toFixed(1)};
- c.forEach(function(x,i){var X=(i*w+w/2).toFixed(1),col=x.c>=x.o?G:R;s+='<line x1="'+X+'" x2="'+X+'" y1="'+y(x.h)+'" y2="'+y(x.l)+'" stroke="'+col+'"/><rect x="'+(i*w+1).toFixed(1)+'" width="'+(w-2).toFixed(1)+'" y="'+y(Math.max(x.o,x.c))+'" height="'+Math.max(1,Math.abs(y(x.o)-y(x.c)))+'" fill="'+col+'"/>'});
- if(help){var g=guide(k),pts=[];for(var i=9;i<c.length;i++){var a=0;for(var j=i-9;j<=i;j++)a+=c[j].c;pts.push(((i+.5)*w).toFixed(1)+','+y(a/10))}
-  s+='<polyline fill="none" stroke="'+O+'" stroke-width="2.5" points="'+pts.join(' ')+'"/>';
-  [[g.sup,'Sokongan',G],[g.res,'Rintangan',R]].forEach(function(l){s+='<line x1="0" x2="300" y1="'+y(l[0])+'" y2="'+y(l[0])+'" stroke="'+l[2]+'" stroke-dasharray="5 4"/><text x="3" y="'+(y(l[0])-3)+'" font-size="9" font-weight="700" fill="'+l[2]+'">'+l[1]+' $'+f(l[0])+'</text>'})}
- return s}
-function render(){['lrn','mkt','trd','pf'].forEach(function(v){document.getElementById('n-'+v).className=view===v?'on':''});var h='';
- if(view==='lrn'){
-  if(les===null){h+='<div class="card tip">Selamat datang! Mulakan dengan <b>Pelajaran 1</b>. Tekan satu pelajaran untuk lihat animasi. Kemudian tekan <b>Dagang</b> untuk berlatih dengan wang maya (tiada wang sebenar terlibat).</div>';
+ var m=ma(c,20),mv=m[m.length-1],p=P[k].p,z=(p-sup)/((res-sup)||1);
+ var t=z<.2?'Harga dekat <b class="up">SOKONGAN</b> (lantai). Kawasan yang biasa dipertimbang untuk <b>BELI</b>.':z>.8?'Harga dekat <b class="dn">RINTANGAN</b> (siling). Kawasan yang biasa dipertimbang untuk <b>JUAL</b>.':'Harga di tengah-tengah. Biasanya lebih baik <b>tunggu</b> dahulu.';
+ return {sup:sup,res:res,txt:t+'<br>'+(p>mv?'Di atas MA20: <b class="up">trend naik</b>.':'Di bawah MA20: <b class="dn">trend turun</b>.')+'<br><span style="opacity:.8">Untuk belajar sahaja, bukan nasihat pelaburan.</span>'}}
+function chart(k){var c=P[k].c,N=PER[per][1],st=c.length-N,W=300,H=170,mn=1e9,mx=0,w=W/N,s='',i;
+ for(i=st;i<c.length;i++){mn=Math.min(mn,c[i].l);mx=Math.max(mx,c[i].h)}var r=(mx-mn)||1;mn-=r*.08;r*=1.16;
+ var y=function(v){return +(H-6-(v-mn)/r*(H-12)).toFixed(1)},x=function(i){return ((i-st+.5)*w).toFixed(1)};
+ [.25,.5,.75].forEach(function(t){s+='<line x1="0" x2="300" y1="'+(H*t)+'" y2="'+(H*t)+'" stroke="var(--bd)" stroke-width=".6"/>'});
+ if(sty){var pts=[];for(i=st;i<c.length;i++)pts.push(x(i)+','+y(c[i].c));s+='<polygon points="0,'+H+' '+pts.join(' ')+' '+W+','+H+'" fill="var(--dn)" opacity=".15"/><polyline fill="none" stroke="var(--dn)" stroke-width="1.8" points="'+pts.join(' ')+'"/>'}
+ else for(i=st;i<c.length;i++){var q=c[i],col=q.c>=q.o?G:R;s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+y(q.h)+'" y2="'+y(q.l)+'" stroke="'+col+'" stroke-width="'+Math.min(1,w*.3)+'"/><rect x="'+((i-st)*w+w*.15).toFixed(1)+'" width="'+(w*.7).toFixed(1)+'" y="'+y(Math.max(q.o,q.c))+'" height="'+Math.max(.6,Math.abs(y(q.o)-y(q.c)))+'" fill="'+col+'"/>'}
+ MAS.forEach(function(n,j){var m=ma(c,n),pt=[];for(i=st;i<c.length;i++)if(m[i]!==null)pt.push(x(i)+','+y(m[i]));if(pt.length>1)s+='<polyline fill="none" stroke="'+MC[j]+'" stroke-width="1.5" points="'+pt.join(' ')+'"/>'});
+ if(help){var g=guide(k);[[g.sup,'Sokongan',G],[g.res,'Rintangan',R]].forEach(function(l){s+='<line x1="0" x2="300" y1="'+y(l[0])+'" y2="'+y(l[0])+'" stroke="'+l[2]+'" stroke-dasharray="5 4"/><text x="3" y="'+(y(l[0])-3)+'" font-size="9" font-weight="700" fill="'+l[2]+'">'+l[1]+' $'+f(l[0])+'</text>'})}
+ var p=y(P[k].p);s+='<line x1="0" x2="300" y1="'+p+'" y2="'+p+'" stroke="var(--up)" stroke-dasharray="3 3" stroke-width=".8"/>';return s}
+function vol(k){var c=P[k].c,N=PER[per][1],st=c.length-N,w=300/N,mx=0,s='',i;for(i=st;i<c.length;i++)mx=Math.max(mx,c[i].v);
+ for(i=st;i<c.length;i++){var q=c[i],h=q.v/mx*44;s+='<rect x="'+((i-st)*w+w*.15).toFixed(1)+'" y="'+(46-h).toFixed(1)+'" width="'+(w*.7).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+(q.c>=q.o?G:R)+'"/>'}return s}
+function sheetHTML(){var d=P[sel],h='<div class="ov" onclick="if(event.target===this){sheet=false;cf=null;render()}"><div class="sh"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:21px">'+sel+' &middot; $'+f(d.p)+'</b><button class="x" onclick="sheet=false;cf=null;render()">Tutup</button></div>'
+ +'<div class="seg">'+['mkt','lmt','stp','stl'].map(function(t){return '<button class="'+(type===t?'on':'')+'" onclick="setT(\''+t+'\')">'+TN[t]+'</button>'}).join('')+'</div><div class="tip">'+EX[type]+'</div>'
+ +'<label>Kuantiti (bilangan saham)</label><input type="number" inputmode="numeric" value="'+qty+'" oninput="qty=this.value">'
+ +((type==='stp'||type==='stl')?'<label>Harga Stop (pencetus)</label><input type="number" inputmode="decimal" value="'+stp+'" oninput="stp=this.value">':'')
+ +((type==='lmt'||type==='stl')?'<label>Harga Limit</label><input type="number" inputmode="decimal" value="'+lim+'" oninput="lim=this.value">':'')
+ +'<div class="tip" style="margin-top:8px">Baki tunai: $'+f(S.cash)+' &middot; Dimiliki: '+(S.pos[sel]?S.pos[sel].q:0)+'</div>';
+ if(cf)h+='<div class="cf"><b>Sahkan order?</b><br>'+(cf==='B'?'BELI ':'JUAL ')+qty+' '+sel+' ('+TN[type]+')'+(stp&&(type==='stp'||type==='stl')?'<br>Stop: $'+stp:'')+(lim&&(type==='lmt'||type==='stl')?'<br>Limit: $'+lim:'')+'<div class="btns"><button class="'+(cf==='B'?'buy':'sell')+'" onclick="doOrder()">Ya, sahkan</button><button class="x" style="flex:1" onclick="cf=null;render()">Batal</button></div></div>';
+ else h+='<div class="btns"><button class="buy" onclick="ask(\'B\')">BELI</button><button class="sell" onclick="ask(\'S\')">JUAL</button></div>';
+ return h+'</div></div>'}
+function nqH(){var c=NQ.p-NQ.o;return '<span>NASDAQ (simulasi)</span><span class="'+cls(c)+'">'+f(NQ.p)+' &nbsp; '+sg(c)+' &nbsp; '+sg(c/NQ.o*100)+'%</span>'}
+function render(){['mkt','lrn','pf'].forEach(function(v){document.getElementById('n-'+v).className=view===v?'on':''});
+ document.querySelector('nav').style.display=view==='det'?'none':'flex';var h='';
+ if(view!=='det')h+='<div class="top"><div><small>Jumlah Aset (wang maya)</small><div class="eq" id="eq"></div></div><div class="r"><div id="pl"></div>'+ctl()+'</div></div>';
+ if(view==='mkt'){h+='<div class="nq" id="nq"></div><div class="card tip">Harga bergerak secara langsung tetapi adalah <b>simulasi</b>, bukan harga pasaran sebenar. Tekan satu saham untuk lihat carta dan berlatih.</div>';
+  INIT.forEach(function(s){var k=s[0];h+='<div class="row" onclick="pick(\''+k+'\')"><div><b>'+k+'</b><small>'+P[k].n+'</small></div><div class="r"><b id="p-'+k+'"></b><div id="c-'+k+'"></div></div></div>'})
+ }else if(view==='det'){
+  h+='<div class="hd"><button class="ic" onclick="go(\'mkt\')">&lsaquo;</button><select onchange="sel=this.value;render()">'+INIT.map(function(s){return '<option '+(s[0]===sel?'selected':'')+'>'+s[0]+'</option>'}).join('')+'</select><span style="flex:1"></span>'+ctl()+'</div>'
+  +'<div class="pr"><div><div class="big" id="tp"></div><div id="tc" style="font-size:19px"></div></div><div class="st"><div>Tinggi<b id="sh"></b></div><div>Rendah<b id="sl"></b></div><div>Volum<b id="sv"></b></div></div></div>'
+  +'<div class="lg" id="lg"></div><svg class="ch" id="tch" viewBox="0 0 300 170"></svg><div class="lg" style="color:var(--mut)">Volum</div><svg class="ch" id="vch" viewBox="0 0 300 46"></svg>'
+  +'<div class="tabs">'+PER.map(function(p,i){return '<button class="'+(per===i?'on':'')+'" onclick="per='+i+';render()">'+p[0]+'</button>'}).join('')+'<span class="sp"></span><button onclick="sty=1-sty;render()">'+(sty?'Garis':'Candle')+'</button><button class="'+(help?'on':'')+'" onclick="help=!help;S.f=S.f||{};S.f.help=1;save();render()">Bantuan</button></div>'
+  +(help?'<div class="card" id="tip"></div>':'')+'<div class="nq" id="nq"></div>';
+  var pe=S.pend.filter(function(o){return o.s===sel});
+  if(pe.length){h+='<div class="sec">Order sedang menunggu</div>';pe.forEach(function(o){h+='<div class="row"><div><b>'+(o.side==='B'?'Beli':'Jual')+' '+o.q+' ('+TN[o.t]+')</b><small>'+(o.st?'Stop '+f(o.st)+' ':'')+(o.l&&o.t!=='stp'?'Limit '+f(o.l):'')+(o.trg?' (Stop dicetuskan)':'')+'</small></div><button class="x" onclick="cancel('+o.id+')">Batal</button></div>'})}
+  h+='<div class="bar"><button class="big-btn alt" onclick="les=null;go(\'lrn\')">Belajar</button><button class="big-btn" onclick="sheet=true;render()">Dagang (Beli / Jual)</button></div>'+(sheet?sheetHTML():'');
+ }else if(view==='lrn'){
+  if(les===null){h+='<div class="card tip">Selamat datang! Mulakan dengan <b>Pelajaran 1</b>. Tekan satu pelajaran untuk lihat animasi. Kemudian tekan <b>Pasaran</b> dan pilih saham untuk berlatih dengan wang maya.</div>'+misH();
    L.forEach(function(l,i){h+='<div class="row" onclick="openL('+i+')"><div><b>'+(i+1)+'. '+l.t+'</b><small>'+l.s+'</small></div><span>&rsaquo;</span></div>'})}
-  else{var l=L[les];h+='<div class="pad"><button class="x" onclick="les=null;render()">&lsaquo; Kembali</button><h2>'+l.t+'</h2>'+l.v+'<div>'+l.x+'</div>'+(les<L.length-1?'<button class="big-btn" style="width:100%;margin-top:16px" onclick="openL('+(les+1)+')">Pelajaran seterusnya</button>':'')+'<button class="big-btn" style="width:100%;margin-top:12px;background:#15803d" onclick="tryL('+les+')">Cuba dalam latihan</button></div>'}
- }else if(view==='mkt'){h+='<div class="card tip">Harga bergerak secara langsung tetapi adalah <b>simulasi</b>, bukan harga pasaran sebenar. Tekan satu saham untuk berlatih.</div>';
-  INIT.forEach(function(s){var k=s[0];h+='<div class="row" onclick="pick(\''+k+'\')"><div><b>'+k+'</b><small>'+P[k].n+'</small></div><div class="r"><b id="p-'+k+'"></b><small id="c-'+k+'"></small></div></div>'})
- }else if(view==='trd'){var d=P[sel];
-  h+='<div class="pad"><select onchange="sel=this.value;render()" style="font-size:20px;padding:10px;border-radius:10px;width:100%;background:var(--card);color:var(--tx);border:2px solid var(--bd)">'+INIT.map(function(s){return '<option '+(s[0]===sel?'selected':'')+'>'+s[0]+'</option>'}).join('')+'</select>'
-  +'<div class="big" id="tp"></div><div id="tc"></div><svg class="ch" id="tch" viewBox="0 0 300 170"></svg>'
-  +'<button class="x" onclick="help=!help;render()">Garis bantuan: '+(help?'HIDUP':'MATI')+'</button>'+(help?'<div class="card" id="tip"></div>':'')
-  +'<div class="seg">'+['mkt','lmt','stp','stl'].map(function(t){return '<button class="'+(type===t?'on':'')+'" onclick="type=\''+t+'\';cf=null;render()">'+TN[t]+'</button>'}).join('')+'</div><div class="tip">'+EX[type]+'</div>'
-  +'<label>Kuantiti (bilangan saham)</label><input type="number" inputmode="numeric" value="'+qty+'" oninput="qty=this.value">'
-  +((type==='stp'||type==='stl')?'<label>Harga Stop (pencetus)</label><input type="number" inputmode="decimal" value="'+stp+'" oninput="stp=this.value">':'')
-  +((type==='lmt'||type==='stl')?'<label>Harga Limit</label><input type="number" inputmode="decimal" value="'+lim+'" oninput="lim=this.value">':'')
-  +'<div class="tip" style="margin-top:8px">Baki tunai: $'+f(S.cash)+' &middot; Dimiliki: '+(S.pos[sel]?S.pos[sel].q:0)+'</div>';
-  if(cf){h+='<div class="cf"><b>Sahkan order?</b><br>'+(cf==='B'?'BELI ':'JUAL ')+qty+' '+sel+' ('+TN[type]+')'+(stp&&(type==='stp'||type==='stl')?'<br>Stop: $'+stp:'')+(lim&&(type==='lmt'||type==='stl')?'<br>Limit: $'+lim:'')+'<div class="btns"><button class="'+(cf==='B'?'buy':'sell')+'" onclick="doOrder()">Ya, sahkan</button><button class="x" style="flex:1" onclick="cf=null;render()">Batal</button></div></div>'}
-  else h+='<div class="btns"><button class="buy" onclick="ask(\'B\')">BELI</button><button class="sell" onclick="ask(\'S\')">JUAL</button></div>';
-  h+='</div>';var pe=S.pend.filter(function(o){return o.s===sel});
-  if(pe.length){h+='<div class="sec">Order sedang menunggu</div>';pe.forEach(function(o){h+='<div class="row"><div><b>'+(o.side==='B'?'Beli':'Jual')+' '+o.q+' ('+TN[o.t]+')</b><small>'+(o.st?'Stop '+f(o.st)+' ':'')+(o.l&&o.t!=='stp'?'Limit '+f(o.l):'')+(o.trg?' (Stop sudah dicetuskan)':'')+'</small></div><button class="x" onclick="cancel('+o.id+')">Batal</button></div>'})}
+  else{var l=L[les];h+='<div style="padding:14px 16px"><button class="x" onclick="les=null;render()">&lsaquo; Kembali</button><h2>'+l.t+'</h2>'+l.v+'<div>'+l.x+'</div>'+(les<L.length-1?'<button class="big-btn" style="width:100%;margin-top:16px;background:var(--c2);color:var(--tx)" onclick="openL('+(les+1)+')">Pelajaran seterusnya</button>':'')+'<button class="big-btn" style="width:100%;margin-top:12px" onclick="tryL('+les+')">Cuba dalam latihan</button></div>'}
  }else{h+='<div class="sec">Pegangan</div>';var any=0;
   for(var k in S.pos){any=1;var o=S.pos[k];h+='<div class="row" onclick="pick(\''+k+'\')"><div><b>'+k+'</b><small>'+o.q+' saham &middot; purata '+f(o.a)+'</small></div><div class="r"><b id="v-'+k+'"></b><small id="u-'+k+'"></small></div></div>'}
-  if(!any)h+='<div class="pad tip">Belum ada pegangan. Pergi ke Pasaran dan cuba beli.</div>';
-  h+='<div class="sec">Sejarah order</div>';if(!S.ord.length)h+='<div class="pad tip">Tiada order lagi.</div>';
+  if(!any)h+='<div class="card tip">Belum ada pegangan. Pergi ke Pasaran dan cuba beli.</div>';
+  if(S.pend.length){h+='<div class="sec">Order sedang menunggu</div>';S.pend.forEach(function(o){h+='<div class="row"><div><b>'+(o.side==='B'?'Beli':'Jual')+' '+o.q+' '+o.s+' ('+TN[o.t]+')</b><small>'+(o.st?'Stop '+f(o.st)+' ':'')+(o.l&&o.t!=='stp'?'Limit '+f(o.l):'')+'</small></div><button class="x" onclick="cancel('+o.id+')">Batal</button></div>'})}
+  h+='<div class="sec">Sejarah order</div>';if(!S.ord.length)h+='<div class="card tip">Tiada order lagi.</div>';
   S.ord.forEach(function(o){h+='<div class="row"><div><b class="'+(o.side==='B'?'up':'dn')+'">'+(o.side==='B'?'Beli':'Jual')+' '+o.s+'</b><small>'+o.t+'</small></div><div class="r">'+o.q+' @ '+f(o.p)+'</div></div>'});
   h+='<button class="reset" onclick="resetAll()">Mula semula ($100,000)</button>'}
- document.getElementById('app').innerHTML=h;live()}
+ var sc=window.scrollY;document.getElementById('app').innerHTML=h;live();window.scrollTo(0,sc)}
 function live(){var g=function(i){return document.getElementById(i)},e=equity(),pl=e-100000;
- g('eq').textContent='$'+f(e);g('pl').innerHTML='<span class="'+cls(pl)+'">'+sg(pl)+' untung/rugi</span>';
- if(view==='mkt')INIT.forEach(function(s){var k=s[0],d=P[k],ch=(d.p/d.o-1)*100;g('p-'+k).textContent=f(d.p);g('c-'+k).innerHTML='<span class="'+cls(ch)+'">'+sg(ch)+'%</span>'});
- else if(view==='trd'){var d=P[sel],c=(d.p/d.o-1)*100;g('tp').textContent='$'+f(d.p);g('tc').innerHTML='<span class="'+cls(c)+'">'+sg(c)+'%</span>';g('tch').innerHTML=chart(sel);if(help&&g('tip'))g('tip').innerHTML=guide(sel).txt}
+ if(g('eq')){g('eq').textContent='$'+f(e);g('pl').innerHTML='<span class="'+cls(pl)+'">'+sg(pl)+' untung/rugi</span>'}
+ if(g('nq'))g('nq').innerHTML=nqH();
+ if(view==='mkt')INIT.forEach(function(s){var k=s[0],c=chg(k);g('p-'+k).textContent=f(P[k].p);g('c-'+k).innerHTML='<span class="pill '+(c.p>=0?'pu':'pd')+'">'+sg(c.p)+'%</span>'});
+ else if(view==='det'){var d=P[sel],c=chg(sel),q=d.c[d.c.length-1],cl=cls(c.d);
+  g('tp').className='big '+cl;g('tp').textContent=f(d.p);g('tc').innerHTML='<span class="'+cl+'">'+sg(c.d)+' &nbsp; '+sg(c.p)+'%</span>';
+  g('sh').textContent=f(q.h);g('sl').textContent=f(q.l);g('sv').textContent=q.v.toFixed(2)+'M';
+  g('lg').innerHTML='<span>MA</span>'+MAS.map(function(n,j){var m=ma(d.c.slice(-n),n),v=m[m.length-1];return '<span style="color:'+MC[j]+'">MA'+n+':'+(v?f(v):'-')+'</span>'}).join('');
+  g('tch').innerHTML=chart(sel);g('vch').innerHTML=vol(sel);if(help&&g('tip'))g('tip').innerHTML=guide(sel).txt}
  else if(view==='pf')for(var k in S.pos){var o=S.pos[k],v=o.q*P[k].p,u=v-o.q*o.a;if(g('v-'+k)){g('v-'+k).textContent=f(v);g('u-'+k).innerHTML='<span class="'+cls(u)+'">'+sg(u)+'</span>'}}}
-setInterval(function(){for(var k in P){var d=P[k];d.p*=1+(Math.random()-.495)*.003;var c=d.c[d.c.length-1];c.c=d.p;c.h=Math.max(c.h,d.p);c.l=Math.min(c.l,d.p);if(++d.k%4===0){d.c.push({o:d.p,c:d.p,h:d.p,l:d.p});d.c.shift()}}
- var ch=false;S.pend=S.pend.filter(function(o){var p=P[o.s].p,B=o.side==='B',go_=false;
-  if(o.t==='lmt')go_=B?p<=o.l:p>=o.l;
-  else if(o.t==='stp')go_=B?p>=o.st:p<=o.st;
-  else{if(!o.trg&&(B?p>=o.st:p<=o.st)){o.trg=1;ch=true;toast('Stop dicetuskan untuk '+o.s+'. Order Limit kini aktif.')}go_=o.trg&&(B?p<=o.l:p>=o.l)}
-  if(go_){var e=fill(o.s,o.side,o.q,p);toast(e||('Order terlaksana: '+o.s+' @ '+f(p)));ch=true;return false}return true});
- if(ch){save();if(view!=='trd'||!document.activeElement||document.activeElement.tagName!=='INPUT')render()}else live()},1000);
+setInterval(function(){if(!SPS[si][1]||(SPS[si][1]>1&&(++tc%SPS[si][1])))return;for(var k in P){var d=P[k];d.p*=1+(Math.random()-.495)*.003;var c=d.c[d.c.length-1];c.c=d.p;c.h=Math.max(c.h,d.p);c.l=Math.min(c.l,d.p);c.v+=Math.random()*.8;if(++d.k%4===0){d.c.push({o:d.p,c:d.p,h:d.p,l:d.p,v:1});d.c.shift()}}
+ NQ.p*=1+(Math.random()-.495)*.0008;
+ var ch=false;S.pend=S.pend.filter(function(o){var p=P[o.s].p,B=o.side==='B',ok=false;
+  if(o.t==='lmt')ok=B?p<=o.l:p>=o.l;
+  else if(o.t==='stp')ok=B?p>=o.st:p<=o.st;
+  else{if(!o.trg&&(B?p>=o.st:p<=o.st)){o.trg=1;ch=true;toast('Stop dicetuskan untuk '+o.s+'. Order Limit kini aktif.')}ok=o.trg&&(B?p<=o.l:p>=o.l)}
+  if(ok){var e=fill(o.s,o.side,o.q,p);toast(e||('Order terlaksana: '+o.s+' @ '+f(p)));ch=true;return false}return true});
+ if(ch){save();if(!sheet)render()}else live()},1000);
 render();
 </script>
 </body>
